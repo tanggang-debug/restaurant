@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.OrderDao">
+
+    <!-- 查询所有订单及用户信息 -->
+    <select id="FindAll" resultMap="UserAndOrderResultMap">
+        SELECT
+        o.oid, o.otime, o.uid, o.onum, o.ototal,
+        u.uid AS u_uid,  <!-- 避免字段名冲突 -->
+        u.uname, u.upwd, u.phone, u.adress  <!-- 直接使用phone和adress列名 -->
+        FROM
+        `order` o
+        JOIN
+        `user` u ON o.uid = u.uid
+    </select>
+
+    <!-- 结果映射 -->
+    <resultMap id="UserAndOrderResultMap" type="com.group_13.model.UserAndOrder">
+        <!-- 订单字段 -->
+        <id property="oid" column="oid"/>
+        <result property="otime" column="otime"/>
+        <result property="uid" column="uid"/>
+        <result property="onum" column="onum"/>
+        <result property="ototal" column="ototal"/>
+
+        <!-- 用户字段 -->
+        <result property="uname" column="uname"/>
+        <result property="upwd" column="upwd"/>
+        <result property="phone" column="phone"/>  <!-- 直接映射phone列 -->
+        <result property="adress" column="adress"/>  <!-- 直接映射adress列 -->
+    </resultMap>
+
+    <!-- 根据用户名查询订单 -->
+    <select id="FindAllByName" resultMap="UserAndOrderResultMap">
+        SELECT
+            o.oid, o.otime, o.uid, o.onum, o.ototal,
+            u.uid AS u_uid,
+            u.uname, u.upwd, u.phone, u.adress
+        FROM
+            `order` o
+                JOIN
+            `user` u ON o.uid = u.uid
+        WHERE
+            u.uname = #{name}
+    </select>
+
+    <!-- 获取总记录数 -->
+    <select id="getCount" resultType="int">
+        SELECT COUNT(*) FROM `order` o
+                                 JOIN `user` u ON o.uid = u.uid
+    </select>
+
+    <!-- 分页查询订单 -->
+    <select id="findOrdersByPage" resultMap="UserAndOrderResultMap">
+        SELECT
+        o.oid, o.otime, o.uid, o.onum, o.ototal,
+        u.uid AS u_uid,
+        u.uname, u.upwd, u.phone, u.adress
+        FROM
+        `order` o
+        JOIN
+        `user` u ON o.uid = u.uid
+        ORDER BY
+        o.otime DESC  <!-- 添加排序确保分页结果稳定 -->
+        LIMIT
+        #{start}, #{size}
+    </select>
+
+    <!-- 带条件的总记录数 -->
+    <select id="getCountWithCondition" resultType="int">
+        SELECT COUNT(*) FROM `order` o
+        JOIN `user` u ON o.uid = u.uid
+        WHERE
+        1=1
+        <if test="uname != null and uname.trim() != ''">
+            AND u.uname LIKE CONCAT('%', #{uname}, '%')
+        </if>
+    </select>
+
+    <!-- 带条件的分页查询 -->
+    <select id="findOrdersByPageWithCondition" resultMap="UserAndOrderResultMap">
+        SELECT
+        o.oid, o.otime, o.uid, o.onum, o.ototal,
+        u.uid AS u_uid,
+        u.uname, u.upwd, u.phone, u.adress
+        FROM
+        `order` o
+        JOIN
+        `user` u ON o.uid = u.uid
+        WHERE
+        1=1
+        <if test="uname != null and uname.trim() != ''">
+            AND u.uname LIKE CONCAT('%', #{uname}, '%')
+        </if>
+        ORDER BY
+        o.otime DESC
+        LIMIT
+        #{start}, #{size}
+    </select>
+
+</mapper>

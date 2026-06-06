@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.RestaurantShowDao">
+
+    <!-- 查询所有餐厅 -->
+    <select id="showAll" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+    </select>
+
+    <!-- 根据关键词搜索餐厅 -->
+    <select id="select" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+        <if test="search!=null">
+            WHERE rname LIKE CONCAT('%', #{search},'%')
+        </if>
+
+    </select>
+
+    <!-- 显示餐厅菜单（包含餐厅、菜系和菜品信息） -->
+    <select id="showMenu" resultType="com.group_13.model.Total">
+        SELECT
+            a.*, b.cid, b.cname, b.rid AS cuisine_rid,
+            c.fid, c.cid AS food_cid, c.fname, c.fprice, c.fintroduce, c.fimg
+        FROM
+            restaurant a
+                LEFT JOIN
+            cuisine b ON a.rid = b.rid
+                LEFT JOIN
+            food c ON b.cid = c.cid
+        WHERE
+            a.rid = #{rid}
+    </select>
+
+<!--    &lt;!&ndash; 结果映射 &ndash;&gt;-->
+<!--    <resultMap id="TotalResultMap" type="com.group_13.model.Total">-->
+<!--        &lt;!&ndash; 餐厅字段 &ndash;&gt;-->
+<!--        <id property="rid" column="rid"/>-->
+<!--        <result property="rname" column="rname"/>-->
+<!--        <result property="rimg" column="rimg"/>-->
+<!--        <result property="rintroduce" column="rintroduce"/>-->
+
+<!--        &lt;!&ndash; 菜系字段 &ndash;&gt;-->
+<!--        <result property="cid" column="cid"/>-->
+<!--        <result property="cname" column="cname"/>-->
+<!--        <result property="rid" column="cuisine_rid"/> &lt;!&ndash; 映射到 Total 类的 rid 属性 &ndash;&gt;-->
+
+<!--        &lt;!&ndash; 菜品字段 &ndash;&gt;-->
+<!--        <result property="fid" column="fid"/>-->
+<!--        <result property="cid" column="food_cid"/> &lt;!&ndash; 映射到 Total 类的 cid 属性 &ndash;&gt;-->
+<!--        <result property="fname" column="fname"/>-->
+<!--        <result property="fprice" column="fprice"/>-->
+<!--        <result property="fintroduce" column="fintroduce"/>-->
+<!--        <result property="fimg" column="fimg"/>-->
+<!--    </resultMap>-->
+
+    <!-- 查询餐厅下的所有菜系 -->
+    <select id="menuDetail" resultType="com.group_13.model.Cuisine">
+        SELECT * FROM cuisine WHERE rid = #{rid}
+    </select>
+
+    <!-- 查询指定ID的菜品 -->
+    <select id="showFood" resultType="com.group_13.model.Food">
+        SELECT * FROM food WHERE fid = #{fid}
+    </select>
+
+</mapper>

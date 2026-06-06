@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.CuisineDao">
+
+    <!-- 添加菜系 -->
+    <insert id="addCuisine" parameterType="com.group_13.model.Cuisine">
+        INSERT INTO cuisine VALUES (null, #{cname}, #{rid})
+    </insert>
+
+    <!-- 查询所有餐厅 -->
+    <select id="findAllRestaurant" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+    </select>
+
+    <!-- 查询所有菜系及关联餐厅 -->
+    <select id="findAllCuiRest" resultType="com.group_13.model.CuisineRestaurant">
+        SELECT * FROM cuisine c
+                          LEFT JOIN restaurant r ON c.rid = r.rid
+    </select>
+            <!--太慢了,结果结果映射-->
+<!--    &lt;!&ndash; 结果映射 &ndash;&gt;-->
+<!--    <resultMap id="CuisineRestaurantResultMap" type="com.group_13.model.CuisineRestaurant">-->
+<!--        <id property="cid" column="cid"/>-->
+<!--        <result property="cname" column="cname"/>-->
+<!--        <result property="rid" column="rid"/>-->
+<!--        <result property="rname" column="rname"/>-->
+<!--        <result property="rimg" column="rimg"/>-->
+<!--    </resultMap>-->
+
+    <!-- 删除菜系 -->
+    <delete id="deleteCuisine" parameterType="int">
+        DELETE FROM cuisine WHERE cid = #{cid}
+    </delete>
+
+    <!-- 根据ID查询菜系 -->
+    <select id="getCuisineById" resultType="com.group_13.model.Cuisine">
+        SELECT * FROM cuisine WHERE cid = #{cid}
+    </select>
+
+    <!-- 更新菜系 -->
+    <update id="update" parameterType="com.group_13.model.Cuisine">
+        <choose>
+            <when test="rid == 0">
+                UPDATE cuisine SET cname = #{cname}, rid = null WHERE cid = #{cid}
+            </when>
+            <otherwise>
+                UPDATE cuisine SET cname = #{cname}, rid = #{rid} WHERE cid = #{cid}
+            </otherwise>
+        </choose>
+    </update>
+
+    <!-- 动态条件查询菜系及餐厅 -->
+    <select id="findAll" resultType="com.group_13.model.CuisineRestaurant">
+        SELECT * FROM cuisine c
+        LEFT JOIN restaurant r ON c.rid = r.rid
+        WHERE 1=1
+        <if test="name != null and name.trim() != ''">
+            AND c.cname LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="id == 0">
+            AND c.rid IS NULL
+        </if>
+        <if test="id > 0">
+            AND c.rid = #{id}
+        </if>
+    </select>
+
+    <!-- 分页查询菜系及餐厅 -->
+    <select id="findAllByPage" resultType="com.group_13.model.CuisineRestaurant">
+        SELECT * FROM cuisine c
+        LEFT JOIN restaurant r ON c.rid = r.rid
+        WHERE 1=1
+        <if test="cname != null and cname.trim() != ''">
+            AND c.cname LIKE CONCAT('%', #{cname}, '%')
+        </if>
+        <if test="rid != null and rid > 0">
+            AND c.rid = #{rid}
+        </if>
+        ORDER BY c.cid DESC
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 查询总记录数 -->
+    <select id="getCount" resultType="int">
+        SELECT COUNT(*) FROM cuisine
+        WHERE 1=1
+        <if test="cname != null and cname.trim() != ''">
+            AND cname LIKE CONCAT('%', #{cname}, '%')
+        </if>
+        <if test="rid != null and rid > 0">
+            AND rid = #{rid}
+        </if>
+    </select>
+
+</mapper>

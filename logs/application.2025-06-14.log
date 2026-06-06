@@ -1,0 +1,65 @@
+2025-06-14 16:42:23 [main] DEBUG com.group_13.dao.CarDao.addCar - ==>  Preparing: INSERT INTO car VALUES(null, ?, ?)
+2025-06-14 16:42:23 [main] DEBUG com.group_13.dao.CarDao.addCar - ==> Parameters: 1(Integer), 1(Integer)
+2025-06-14 16:42:23 [main] DEBUG com.group_13.dao.CarDao.addCar - <==    Updates: 1
+2025-06-14 16:43:07 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY f.fid
+2025-06-14 16:43:07 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 1(Integer)
+2025-06-14 16:44:26 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, f.fprice
+2025-06-14 16:44:26 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 1(Integer)
+2025-06-14 16:44:26 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - <==      Total: 1
+2025-06-14 16:44:49 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - ==>  Preparing: DELETE FROM car WHERE id = ?
+2025-06-14 16:44:49 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - ==> Parameters: 1(Integer)
+2025-06-14 16:44:49 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - <==    Updates: 0
+2025-06-14 16:46:03 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - ==>  Preparing: DELETE FROM car WHERE id = ?
+2025-06-14 16:46:03 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - ==> Parameters: 45(Integer)
+2025-06-14 16:46:03 [main] DEBUG c.g.daoTemp.CarDao.deleteCarByID - <==    Updates: 1
+2025-06-14 16:47:57 [main] DEBUG c.group_13.daoTemp.CarDao.addOrder - ==>  Preparing: INSERT INTO `order` VALUES(null, ?, ?, ?, ?)
+2025-06-14 16:47:57 [main] DEBUG c.group_13.daoTemp.CarDao.addOrder - ==> Parameters: 2017-10-22(String), 1(Integer), 1(Integer), 4242.3(Double)
+2025-06-14 16:47:57 [main] DEBUG c.group_13.daoTemp.CarDao.addOrder - <==    Updates: 1
+2025-06-14 16:48:18 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - ==>  Preparing: DELETE FROM car WHERE uid = ?
+2025-06-14 16:48:18 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - ==> Parameters: 1(Integer)
+2025-06-14 16:48:18 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - <==    Updates: 0
+2025-06-14 16:48:36 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - ==>  Preparing: DELETE FROM car WHERE uid = ?
+2025-06-14 16:48:36 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - ==> Parameters: 2(Integer)
+2025-06-14 16:48:36 [main] DEBUG c.group_13.daoTemp.CarDao.clearCar - <==    Updates: 1
+2025-06-14 16:54:24 [main] DEBUG c.g.daoTemp.CuisineDao.addCuisine - ==>  Preparing: INSERT INTO cuisine VALUES (null, ?, ?)
+2025-06-14 16:54:24 [main] DEBUG c.g.daoTemp.CuisineDao.addCuisine - ==> Parameters: 沙拉(String), 1(Integer)
+2025-06-14 16:54:24 [main] DEBUG c.g.daoTemp.CuisineDao.addCuisine - <==    Updates: 1
+2025-06-14 16:55:17 [main] DEBUG c.g.d.CuisineDao.findAllRestaurant - ==>  Preparing: SELECT * FROM restaurant
+2025-06-14 16:55:17 [main] DEBUG c.g.d.CuisineDao.findAllRestaurant - ==> Parameters: 
+2025-06-14 16:55:17 [main] DEBUG c.g.d.CuisineDao.findAllRestaurant - <==      Total: 6
+2025-06-14 16:55:41 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - ==>  Preparing: SELECT * FROM cuisine c LEFT JOIN restaurant r ON c.rid = r.rid
+2025-06-14 16:55:41 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - ==> Parameters: 
+2025-06-14 16:55:41 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - <==      Total: 13
+2025-06-14 17:20:09 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==>  Preparing: SELECT o.oid, o.otime, o.uid, o.onum, o.ototal, u.uid AS u_uid, u.uname, u.upwd, u.phone, u.adress FROM `order` o JOIN `user` u ON o.uid = u.uid ORDER BY o.otime DESC LIMIT ?, ?
+2025-06-14 17:20:09 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==> Parameters: 0(Integer), 3(Integer)
+2025-06-14 17:20:09 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - <==      Total: 3
+2025-06-14 17:20:36 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==>  Preparing: SELECT o.oid, o.otime, o.uid, o.onum, o.ototal, u.uid AS u_uid, u.uname, u.upwd, u.phone, u.adress FROM `order` o JOIN `user` u ON o.uid = u.uid ORDER BY o.otime DESC LIMIT ?, ?
+2025-06-14 17:20:36 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==> Parameters: 0(Integer), 3(Integer)
+2025-06-14 17:20:36 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - <==      Total: 3
+2025-06-14 17:21:24 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==>  Preparing: SELECT o.oid, o.otime, o.uid, o.onum, o.ototal, u.uid AS u_uid, u.uname, u.upwd, u.phone, u.adress FROM `order` o JOIN `user` u ON o.uid = u.uid ORDER BY o.otime DESC LIMIT ?, ?
+2025-06-14 17:21:24 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==> Parameters: 0(Integer), 3(Integer)
+2025-06-14 17:21:24 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - <==      Total: 3
+2025-06-14 17:21:55 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==>  Preparing: SELECT o.oid, o.otime, o.uid, o.onum, o.ototal, u.uid AS u_uid, u.uname, u.upwd, u.phone, u.adress FROM `order` o JOIN `user` u ON o.uid = u.uid ORDER BY o.otime DESC LIMIT ?, ?
+2025-06-14 17:21:55 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - ==> Parameters: 0(Integer), 3(Integer)
+2025-06-14 17:21:55 [main] DEBUG c.g.d.OrderDao.findOrdersByPage - <==      Total: 3
+2025-06-14 17:26:42 [main] DEBUG c.g.d.R.findRestaurantsByPage - ==>  Preparing: SELECT * FROM restaurant ORDER BY rid DESC LIMIT ?, ?
+2025-06-14 17:26:42 [main] DEBUG c.g.d.R.findRestaurantsByPage - ==> Parameters: 1(Integer), 10(Integer)
+2025-06-14 17:26:42 [main] DEBUG c.g.d.R.findRestaurantsByPage - <==      Total: 5
+2025-06-14 17:38:00 [main] DEBUG c.g.d.RestaurantShowDao.showMenu - ==>  Preparing: SELECT a.*, b.cid, b.cname, b.rid AS cuisine_rid, c.fid, c.cid AS food_cid, c.fname, c.fprice, c.fintroduce, c.fimg FROM restaurant a LEFT JOIN cuisine b ON a.rid = b.rid LEFT JOIN food c ON b.cid = c.cid WHERE a.rid = ?
+2025-06-14 17:38:00 [main] DEBUG c.g.d.RestaurantShowDao.showMenu - ==> Parameters: 1(Integer)
+2025-06-14 17:38:00 [main] DEBUG c.g.d.RestaurantShowDao.showMenu - <==      Total: 11
+2025-06-14 22:19:35 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - ==>  Preparing: select * from user
+2025-06-14 22:19:35 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - ==> Parameters: 
+2025-06-14 22:19:35 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - <==      Total: 1005
+2025-06-14 22:20:00 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - ==>  Preparing: select * from user
+2025-06-14 22:20:00 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - ==> Parameters: 
+2025-06-14 22:20:00 [main] DEBUG c.group_13.daoTemp.UserDao.queryAll - <==      Total: 1005
+2025-06-14 22:21:00 [main] DEBUG c.g.daoTemp.UserDao.queryAllByName - ==>  Preparing: SELECT * FROM user WHERE uname LIKE CONCAT('%', ?, '%')
+2025-06-14 22:21:00 [main] DEBUG c.g.daoTemp.UserDao.queryAllByName - ==> Parameters: 张三(String)
+2025-06-14 22:21:00 [main] DEBUG c.g.daoTemp.UserDao.queryAllByName - <==      Total: 1
+2025-06-14 22:21:48 [main] DEBUG c.g.daoTemp.UserDao.findUsersByPage - ==>  Preparing: SELECT * FROM user WHERE 1=1 ORDER BY uid DESC LIMIT ?, ?
+2025-06-14 22:21:49 [main] DEBUG c.g.daoTemp.UserDao.findUsersByPage - ==> Parameters: 0(Integer), 3(Integer)
+2025-06-14 22:21:49 [main] DEBUG c.g.daoTemp.UserDao.findUsersByPage - <==      Total: 3
+2025-06-14 22:23:02 [main] DEBUG com.group_13.dao.UserDao.save - ==>  Preparing: INSERT INTO user (uname, upwd, adress, phone) VALUES (?, ?, ?, ?)
+2025-06-14 22:23:02 [main] DEBUG com.group_13.dao.UserDao.save - ==> Parameters: null, null, null, null
+2025-06-14 22:23:02 [main] DEBUG com.group_13.dao.UserDao.save - <==    Updates: 1

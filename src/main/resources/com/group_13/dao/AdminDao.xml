@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.AdminDao">
+    <!-- 根据账户和密码查询管理员 -->
+    <select id="findOneAdmin" resultType="com.group_13.model.Admin">
+        SELECT aid, aname, apwd
+        FROM admin
+        WHERE aname = #{account} AND apwd = #{pwd}
+    </select>
+
+</mapper>

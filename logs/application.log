@@ -1,0 +1,15 @@
+2025-06-15 10:19:40 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, f.fprice
+2025-06-15 10:19:40 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 1(Integer)
+2025-06-15 10:19:40 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - <==      Total: 0
+2025-06-15 10:20:39 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, f.fprice
+2025-06-15 10:20:40 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 101(Integer)
+2025-06-15 10:20:40 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - <==      Total: 1
+2025-06-15 10:22:12 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, f.fprice
+2025-06-15 10:22:12 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 101(Integer)
+2025-06-15 10:22:12 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - <==      Total: 0
+2025-06-15 10:22:24 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==>  Preparing: SELECT car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, COUNT(f.fid) AS fnum, f.fprice, COUNT(f.fid) * f.fprice AS total FROM car LEFT JOIN food f ON car.fid = f.fid LEFT JOIN cuisine c ON f.cid = c.cid WHERE car.uid = ? GROUP BY car.id, car.uid, f.fid, c.cid, f.fname, c.cname, f.fimg, f.fprice
+2025-06-15 10:22:24 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - ==> Parameters: 1(Integer)
+2025-06-15 10:22:24 [main] DEBUG c.g.daoTemp.CarDao.queryCarAll - <==      Total: 4
+2025-06-15 10:26:55 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - ==>  Preparing: SELECT * FROM cuisine c LEFT JOIN restaurant r ON c.rid = r.rid
+2025-06-15 10:26:56 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - ==> Parameters: 
+2025-06-15 10:26:56 [main] DEBUG c.g.d.CuisineDao.findAllCuiRest - <==      Total: 13

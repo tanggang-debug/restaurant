@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebContextManager">
+    <option name="state">
+      <map>
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/files/foodList.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai/files" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/files/foodUpdate.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai/files" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/files/orderList.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai/files" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/files/restaurantList.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai/files" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/files/userList.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai/files" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/houtai/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/houtai" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/qiantai/contact.html" value="file://$PROJECT_DIR$/src/main/webapp/qiantai" />
+      </map>
+    </option>
+  </component>
+</project>

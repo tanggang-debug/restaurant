@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.FoodDao">
+
+    <!-- 查询所有菜品 -->
+    <select id="queryAllFood" resultType="com.group_13.model.FoodCR">
+        SELECT f.*,
+               c.cname,
+               r.rname,
+               r.rid
+        FROM food f
+                 LEFT JOIN
+             cuisine c ON f.cid = c.cid
+                 LEFT JOIN
+             restaurant r ON c.rid = r.rid
+    </select>
+
+    <!--    &lt;!&ndash; 结果映射 &ndash;&gt;-->
+    <!--    <resultMap id="FoodCRResultMap" type="com.group_13.model.FoodCR">-->
+    <!--        <id property="fid" column="fid"/>-->
+    <!--        <result property="cid" column="cid"/>-->
+    <!--        <result property="fname" column="fname"/>-->
+    <!--        <result property="fprice" column="fprice"/>-->
+    <!--        <result property="fintroduce" column="fintroduce"/>-->
+    <!--        <result property="fimg" column="fimg"/>-->
+    <!--        <result property="cname" column="cname"/>-->
+    <!--        <result property="rname" column="rname"/>-->
+    <!--        <result property="rid" column="rid"/>-->
+    <!--    </resultMap>-->
+
+    <!-- 添加菜品 -->
+    <insert id="addFood" parameterType="com.group_13.model.Food">
+        INSERT INTO food (cid, fname, fprice, fintroduce, fimg)
+        VALUES (#{cid}, #{fname}, #{fprice}, #{fintroduce}, #{fimg})
+    </insert>
+
+    <!-- 查询所有餐厅 -->
+    <select id="queryAllRestaurant" resultType="com.group_13.model.Restaurant">
+        SELECT *
+        FROM restaurant
+    </select>
+
+    <!-- 查询指定餐厅下的所有菜系 -->
+    <select id="queryAllCuisine" resultType="com.group_13.model.Cuisine">
+        SELECT *
+        FROM cuisine
+        WHERE rid = #{rid}
+    </select>
+
+    <!-- 修改菜品前的预查询 -->
+    <select id="preUpdata" resultType="com.group_13.model.Food">
+        SELECT *
+        FROM food
+        WHERE fid = #{fid}
+    </select>
+
+    <!-- 修改菜品 -->
+    <update id="updata" parameterType="com.group_13.model.Food">
+        UPDATE food
+        SET cid = #{cid},
+        fname = #{fname},
+        fprice = #{fprice},
+        fintroduce = #{fintroduce},
+        <if test="fimg!=null and fimg!=''">fimg = #{fimg}</if>
+
+        WHERE fid = #{fid}
+    </update>
+
+    <!-- 根据菜品名称和菜系名称模糊查询 -->
+    <select id="queryByName" resultType="com.group_13.model.FoodCR">
+        SELECT
+        f.*, c.cname, r.rname, r.rid
+        FROM
+        food f
+        LEFT JOIN
+        cuisine c ON f.cid = c.cid
+        LEFT JOIN
+        restaurant r ON c.rid = r.rid
+        WHERE
+        1=1
+        <if test="fname != null and fname.trim() != ''">
+            AND f.fname LIKE CONCAT('%', #{fname}, '%')
+        </if>
+        <if test="cname != null and cname.trim() != ''">
+            AND c.cname LIKE CONCAT('%', #{cname}, '%')
+        </if>
+    </select>
+
+    <!-- 根据FID删除菜品 -->
+    <delete id="deleteFood" parameterType="int">
+        DELETE
+        FROM food
+        WHERE fid = #{fid}
+    </delete>
+
+    <!-- 获取菜品总数 -->
+    <select id="getCount" resultType="int">
+        SELECT COUNT(*)
+        FROM food
+    </select>
+
+    <!-- 分页查询菜品 -->
+    <select id="findFoodsByPage" resultType="com.group_13.model.FoodCR">
+        SELECT f.*,
+               c.cname,
+               r.rname,
+               r.rid
+        FROM food f
+                 LEFT JOIN
+             cuisine c ON f.cid = c.cid
+                 LEFT JOIN
+             restaurant r ON c.rid = r.rid
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 带条件的菜品总数 -->
+    <select id="getCountWithCondition" resultType="int">
+        SELECT COUNT(*)
+        FROM
+        food f
+        LEFT JOIN
+        cuisine c ON f.cid = c.cid
+        LEFT JOIN
+        restaurant r ON c.rid = r.rid
+        WHERE
+        1=1
+        <if test="fname != null and fname.trim() != ''">
+            AND f.fname LIKE CONCAT('%', #{fname}, '%')
+        </if>
+        <if test="rid!=-1">
+            AND c.rid=${rid}
+        </if>
+    </select>
+
+    <!-- 带条件的分页查询 -->
+    <select id="findFoodsByPageWithCondition" resultType="com.group_13.model.FoodCR">
+        SELECT
+        f.*, c.cname, r.rname, r.rid
+        FROM
+        food f
+        LEFT JOIN
+        cuisine c ON f.cid = c.cid
+        LEFT JOIN
+        restaurant r ON c.rid = r.rid
+        WHERE
+        1=1
+        <if test="fname != null and fname.trim() != ''">
+            AND f.fname LIKE CONCAT('%', #{fname}, '%')
+        </if>
+        <if test="rid != -1">
+            AND c.rid=#{rid}
+        </if>
+        LIMIT #{start}, #{size}
+    </select>
+
+</mapper>

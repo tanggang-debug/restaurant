@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.group_13.dao.RestaurantDao">
+
+    <!-- 查询所有餐厅 -->
+    <select id="FindAll" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+    </select>
+
+    <!-- 根据名称和介绍模糊查询餐厅 -->
+    <select id="FindAllByNameAndDes" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+        WHERE rname LIKE CONCAT('%', #{name}, '%')
+          AND rintroduce LIKE CONCAT('%', #{introduce}, '%')
+    </select>
+
+    <!-- 添加餐厅 -->
+    <insert id="addOne" parameterType="com.group_13.model.Restaurant">
+        INSERT INTO restaurant (rname, rimg, rintroduce)
+        VALUES (#{rname}, #{rimg}, #{rintroduce})
+    </insert>
+
+    <!-- 删除餐厅 -->
+    <delete id="deleteOne" parameterType="int">
+        DELETE FROM restaurant WHERE rid = #{rid}
+    </delete>
+
+    <!-- 根据ID查询餐厅 -->
+    <select id="getRestById" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant WHERE rid = #{rid}
+    </select>
+
+    <!-- 更新餐厅 -->
+    <update id="update" parameterType="com.group_13.model.Restaurant">
+        UPDATE restaurant
+        SET
+            rname = #{rname},
+            <if test="rimg!=null and rimg!=''">
+                rimg = #{rimg},
+            </if>
+            rintroduce = #{rintroduce}
+        WHERE
+            rid = #{rid}
+    </update>
+
+    <!-- 获取总记录数 -->
+    <select id="getCount" resultType="int">
+        SELECT COUNT(*) FROM restaurant
+    </select>
+
+    <!-- 分页查询餐厅 -->
+    <select id="findRestaurantsByPage" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+        ORDER BY rid DESC  <!-- 添加排序，确保分页结果稳定 -->
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 带条件的总记录数 -->
+    <select id="getCountWithCondition" resultType="int">
+        SELECT COUNT(*) FROM restaurant
+        WHERE 1=1
+        <if test="rname != null and rname.trim() != ''">
+            AND rname LIKE CONCAT('%', #{rname}, '%')
+        </if>
+        <if test="rintroduce != null and rintroduce.trim() != ''">
+            AND rintroduce LIKE CONCAT('%', #{rintroduce}, '%')
+        </if>
+    </select>
+
+    <!-- 带条件的分页查询 -->
+    <select id="findRestaurantsByPageWithCondition" resultType="com.group_13.model.Restaurant">
+        SELECT * FROM restaurant
+        WHERE 1=1
+        <if test="rname != null and rname.trim() != ''">
+            AND rname LIKE CONCAT('%', #{rname}, '%')
+        </if>
+        <if test="rintroduce != null and rintroduce.trim() != ''">
+            AND rintroduce LIKE CONCAT('%', #{rintroduce}, '%')
+        </if>
+        ORDER BY rid DESC  <!-- 添加排序，确保分页结果稳定 -->
+        LIMIT #{start}, #{size}
+    </select>
+
+</mapper>
